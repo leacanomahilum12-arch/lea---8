@@ -1,0 +1,12 @@
+
+#pragma once
+
+#define API_KEY "AIzaSyDwL0Xf3YArAz_bW1ntZV7xWzgsxxyO82g"
+
+#define USER_EMAIL "leacanomahilum@gmail.com"
+
+#define USER_PASSWORD "Lea12345.@"
+
+#define GMAIL_SENDER_EMAIL "leacanomahilum@gmail.com"
+
+#define GMAIL_APP_PASSWORD "vxkzioilpbbcmymr"
