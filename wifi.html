@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lea ESP32 WiFi Setup</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #312e81;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: bold;
+            margin: 16px 0 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.92;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 13px;
+            background: #eef2ff;
+            border-left: 4px solid #6366f1;
+            border-radius: 7px;
+            color: #3730a3;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="icon">📶</div>
+            <h1>Lea ESP32 WiFi Setup</h1>
+            <p class="subtitle">
+                Connect your ESP32 Monitoring System to your WiFi network.
+            </p>
+        </div>
+
+        <form action="/save" method="POST">
+
+            <label for="ssid">WiFi Network Name (SSID)</label>
+            <input
+                type="text"
+                id="ssid"
+                name="ssid"
+                placeholder="Enter your WiFi name"
+                required
+                autocomplete="off"
+            >
+
+            <label for="password">WiFi Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your WiFi password"
+                autocomplete="new-password"
+            >
+
+            <button type="submit">
+                Save WiFi Settings
+            </button>
+
+        </form>
+
+        <div class="note">
+            <strong>Instructions:</strong><br>
+            1. Enter your WiFi network name.<br>
+            2. Enter your WiFi password.<br>
+            3. Click Save WiFi Settings.<br>
+            4. Wait for the ESP32 to restart.<br>
+            5. Check the Arduino Serial Monitor for the ESP32 IP address.
+            <br><br>
+            <strong>Note:</strong> Use a 2.4 GHz WiFi network.
+            The ESP32 setup access point is named <strong>Lea ESP32</strong>.
+        </div>
+
+        <div class="footer">
+            Lea Activity 8 Monitoring System
+            <br>
+            ESP32 WiFi Configuration
+        </div>
+
+    </div>
+
+</body>
+</html>
