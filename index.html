@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lea's Monitoring System - Activity 8</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>LEA'S MONITORING SYSTEM</h1>
+    <p>ESP32 DHT11 + PIR Firebase Monitoring Dashboard | Activity 8</p>
+  </div>
+
+  <div class="connection-status">
+    <span id="connectionDot" class="status-dot"></span>
+    <span id="connectionStatus">Connecting...</span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <div class="main-layout">
+
+    <div class="main-content">
+
+      <!-- CURRENT SENSOR VALUES -->
+      <section class="current-section">
+
+        <div class="sensor-card temperature-card">
+          <div class="sensor-icon">🌡️</div>
+          <h2>Temperature</h2>
+          <div id="currentTemperature" class="sensor-value">-- °C</div>
+          <p>Current temperature</p>
+        </div>
+
+        <div class="sensor-card humidity-card">
+          <div class="sensor-icon">💧</div>
+          <h2>Humidity</h2>
+          <div id="currentHumidity" class="sensor-value">-- %</div>
+          <p>Current humidity</p>
+        </div>
+
+      </section>
+
+      <!-- PIR MOTION STATUS -->
+      <section class="card motion-summary">
+
+        <div>
+          <h2>PIR Motion Detection</h2>
+          <p>Live status from the ESP32 motion sensor.</p>
+        </div>
+
+        <span id="motionStatus"
+              class="motion-status motion-inactive">
+          NO MOTION
+        </span>
+
+        <p class="motion-description">
+          Both LEDs turn ON when motion is detected.
+          When motion stops, each LED returns to its own
+          manual setting.
+        </p>
+
+      </section>
+
+      <!-- SENSOR GRAPH -->
+      <section class="card graph-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>Sensor Graph</h2>
+            <p>Temperature and humidity readings</p>
+          </div>
+
+          <select id="graphDate" aria-label="Select graph date">
+            <option value="">Waiting for dates...</option>
+          </select>
+
+        </div>
+
+        <div class="chart-container">
+          <canvas id="sensorChart"></canvas>
+        </div>
+
+      </section>
+
+      <!-- SENSOR HISTORY -->
+      <section class="card history-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>Sensor History</h2>
+            <p>Recorded temperature and humidity</p>
+          </div>
+
+          <select id="historyDate" aria-label="Select history date">
+            <option value="">Waiting for dates...</option>
+          </select>
+
+        </div>
+
+        <div id="historyContent" class="history-content">
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTable">
+                <tr>
+                  <td colspan="4">Waiting for sensor data...</td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p id="recordCount" class="record-count">0 records</p>
+
+        </div>
+
+        <button id="toggleHistory"
+                class="secondary-button"
+                type="button">
+          Hide History
+        </button>
+
+      </section>
+
+      <!-- EMAIL NOTIFICATION SETTINGS -->
+      <section class="card email-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>Email Notification Settings</h2>
+            <p>Configure alert preferences and sensor thresholds.</p>
+          </div>
+
+        </div>
+
+        <div class="setting-row">
+
+          <div>
+            <strong>Enable Email Alerts</strong>
+            <p>Master switch for ESP32 email notifications.</p>
+          </div>
+
+          <label class="switch" aria-label="Enable email alerts">
+            <input type="checkbox" id="emailEnabled">
+            <span class="switch-slider"></span>
+          </label>
+
+        </div>
+
+        <div class="threshold-section">
+
+          <h3>Temperature Thresholds</h3>
+
+          <div class="threshold-grid">
+
+            <div class="field">
+              <label for="temperatureLow">
+                Temperature Low (°C)
+              </label>
+              <input type="number"
+                     id="temperatureLow"
+                     step="0.1"
+                     value="20">
+            </div>
+
+            <div class="field">
+              <label for="temperatureHigh">
+                Temperature High (°C)
+              </label>
+              <input type="number"
+                     id="temperatureHigh"
+                     step="0.1"
+                     value="35">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="threshold-section">
+
+          <h3>Humidity Thresholds</h3>
+
+          <div class="threshold-grid">
+
+            <div class="field">
+              <label for="humidityLow">
+                Humidity Low (%)
+              </label>
+              <input type="number"
+                     id="humidityLow"
+                     min="0"
+                     max="100"
+                     step="0.1"
+                     value="30">
+            </div>
+
+            <div class="field">
+              <label for="humidityHigh">
+                Humidity High (%)
+              </label>
+              <input type="number"
+                     id="humidityHigh"
+                     min="0"
+                     max="100"
+                     step="0.1"
+                     value="80">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="setting-row">
+
+          <div>
+            <strong>Motion Email Alert</strong>
+            <p>Send an alert when PIR detects a new motion event.</p>
+          </div>
+
+          <label class="switch" aria-label="Enable motion alerts">
+            <input type="checkbox"
+                   id="motionAlertEnabled"
+                   checked>
+            <span class="switch-slider"></span>
+          </label>
+
+        </div>
+
+        <div class="field recipient-field">
+
+          <label for="recipientEmail">
+            Recipient Email Address
+          </label>
+
+          <input type="email"
+                 id="recipientEmail"
+                 placeholder="Enter recipient email address">
+
+        </div>
+
+        <button id="saveEmailSettings"
+                class="primary-button"
+                type="button">
+          SAVE EMAIL SETTINGS
+        </button>
+
+        <p id="emailSettingsStatus" class="settings-status">
+          Waiting for Firebase settings...
+        </p>
+
+        <div class="note">
+          <strong>Important:</strong>
+          This page saves the email settings to Firebase at
+          <code>/emailSettings</code>. The ESP32 firmware or a
+          separate email service must read these settings and
+          send the actual email notifications.
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- LED CONTROL SIDEBAR -->
+    <aside class="sidebar">
+
+      <section class="card relay-section">
+
+        <div class="relay-heading">
+          <h2>LED Controls</h2>
+          <p>Independent manual LED control</p>
+        </div>
+
+        <!-- LED 1 -->
+        <div class="relay-card">
+
+          <div class="sensor-icon">💡</div>
+
+          <h3>LED 1</h3>
+          <p>GPIO 25</p>
+
+          <span id="relay1Status" class="relay-state off">
+            OFF
+          </span>
+
+          <p id="relay1Manual" class="manual-label">
+            Manual Setting: OFF
+          </p>
+
+          <button id="relay1Button"
+                  class="relay-button"
+                  type="button"
+                  onclick="toggleLed(1)">
+            TURN MANUAL ON
+          </button>
+
+        </div>
+
+        <!-- LED 2 -->
+        <div class="relay-card">
+
+          <div class="sensor-icon">💡</div>
+
+          <h3>LED 2</h3>
+          <p>GPIO 26</p>
+
+          <span id="relay2Status" class="relay-state off">
+            OFF
+          </span>
+
+          <p id="relay2Manual" class="manual-label">
+            Manual Setting: OFF
+          </p>
+
+          <button id="relay2Button"
+                  class="relay-button"
+                  type="button"
+                  onclick="toggleLed(2)">
+            TURN MANUAL ON
+          </button>
+
+        </div>
+
+        <p id="ledMessage" class="led-message"></p>
+
+        <div class="note">
+          <strong>Automatic Mode:</strong>
+          When the PIR detects motion, both LEDs turn ON.
+          When there is no motion, each LED follows its own
+          manual setting.
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- WIFI SETTINGS -->
+  <section class="card wifi-section">
+
+    <div>
+      <h2>WiFi Settings</h2>
+      <p>Change the ESP32 WiFi connection.</p>
+    </div>
+
+    <a href="/change-wifi" class="wifi-button">
+      CHANGE WIFI
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>LEA'S MONITORING SYSTEM | ESP32 DHT11 + PIR | ACTIVITY 8</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
